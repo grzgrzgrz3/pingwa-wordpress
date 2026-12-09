@@ -30,6 +30,8 @@ services:
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DEBUG: "1"
+      # WooCommerce under WP-CLI runs out of PHP's default 128M (seen 2026-12-09).
+      WORDPRESS_CONFIG_EXTRA: "define('WP_MEMORY_LIMIT', '512M');"
     ports:
       - "127.0.0.1:${PINGWA_WP_PORT:-18471}:80"
     volumes:
@@ -50,6 +52,8 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
+      # wp-config.php reads this at run time, so the CLI container needs it too.
+      WORDPRESS_CONFIG_EXTRA: "define('WP_MEMORY_LIMIT', '512M');"
       HOME: /tmp
     volumes:
       - pingwa-wp-html:/var/www/html

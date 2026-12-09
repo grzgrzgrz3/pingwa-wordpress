@@ -58,7 +58,11 @@ step "install WordPress, WooCommerce, Contact Form 7, Plugin Check"
 wp core install --url="$BASE" --title='Pingwa E2E Shop' --admin_user=admin \
   --admin_password=admin --admin_email=admin@example.com --skip-email
 wp plugin install woocommerce contact-form-7 plugin-check --activate 2>&1 | grep -E '^(Success|Error|Warning)' || true
-wp plugin activate pingwa
+# Right after WooCommerce's own install the first activate can end without activating
+# (seen with WooCommerce 11.3.1, 2026-12-09), so ask again and fail loudly if it stays off.
+wp plugin activate pingwa || true
+wp plugin is-active pingwa || wp plugin activate pingwa
+wp plugin is-active pingwa || { echo "FAIL pingwa did not activate"; exit 1; }
 wp option update woocommerce_coming_soon no >/dev/null
 wp option update woocommerce_bacs_settings '{"enabled":"yes","title":"Direct bank transfer"}' --format=json >/dev/null
 wp core version --extra | head -n 1

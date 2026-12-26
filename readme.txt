@@ -14,9 +14,9 @@ WhatsApp alerts for new orders and form messages, to you and your team. Official
 
 Get a WhatsApp message on your phone for every new WooCommerce order and every message sent through your contact forms. You, and your team if you have one, no longer have to watch your inbox.
 
-pingwa is a messaging service that runs on the official WhatsApp API, so there is no Meta account to set up, no message templates to get approved, and your own WhatsApp number is never at risk. There is no WhatsApp Business app to install and no phone to keep linked.
+[pingwa](https://pingwa.dev/) is a messaging service that runs on the official WhatsApp API, so there is no Meta account to set up, no message templates to get approved, and your own WhatsApp number is never at risk. There is no WhatsApp Business app to install and no phone to keep linked.
 
-**Setting up takes a few minutes.** You send the word **join wp** to pingwa in WhatsApp once, create a private link for your site (pingwa calls it a "hook URL"), and paste it into this plugin's settings page. Done: the next order or form message arrives on your phone.
+**Setting up takes a few minutes.** You send the word **join wp** to pingwa in WhatsApp once, create a private link for your site (pingwa calls it a "hook URL"), and paste it into this plugin's settings page. Done: the next order or form message arrives on your phone. The [WordPress setup guide](https://pingwa.dev/wordpress) shows the same steps and an example message.
 
 = What sends a message =
 
@@ -47,11 +47,11 @@ You need a pingwa account for this. It is made by the first step, and pingwa has
 
 == External services ==
 
-This plugin connects to pingwa (https://pingwa.dev), the service that turns a request to your hook URL into a WhatsApp message to you.
+This plugin connects to pingwa ([pingwa.dev](https://pingwa.dev/)), the service that turns a request to your hook URL into a WhatsApp message to you.
 
 * **What is sent, and when:** an HTTPS POST of a small JSON body to the hook URL you saved, (1) when a WooCommerce order is placed, with the order number, total, currency, status, items (name, quantity, total), the billing first and last name, the payment method title, the admin link to the order and the site name; (2) when a form in Contact Form 7, WPForms, Elementor Pro or Gravity Forms is submitted, with the form title, the site name and the submitted field labels and values (never passwords, uploads, hidden fields, captchas or honeypots); (3) when you press **Send test**, with a test text and the site name. Nothing is sent before you save a hook URL, and nothing for a trigger you switch off.
-* pingwa's terms of service: https://pingwa.dev/terms
-* pingwa's privacy policy: https://pingwa.dev/privacy
+* pingwa's terms of service: [pingwa.dev/terms](https://pingwa.dev/terms)
+* pingwa's privacy policy: [pingwa.dev/privacy](https://pingwa.dev/privacy)
 
 The "Send “join wp” on WhatsApp" button and the QR code on the settings page are a link to https://pingwa.dev/join/wp, a pingwa page that forwards you to WhatsApp (wa.me) with "join wp" ready to send; it is followed only when you click or scan it, never by the plugin. The QR code is an image shipped with the plugin, not fetched from any service.
 
@@ -79,7 +79,7 @@ Yes. Anyone with it can send you messages, so it works like a password. The sett
 
 = What does it cost? =
 
-The plugin is free. The messages it sends count against your pingwa plan's monthly quota, like any pingwa message. pingwa has a free plan, and paid plans with a higher quota; the plans and their current limits are on https://pingwa.dev.
+The plugin is free. The messages it sends count against your pingwa plan's monthly quota, like any pingwa message. pingwa has a free plan, and paid plans with a higher quota; the [pricing page](https://pingwa.dev/pricing) has the plans and their current limits.
 
 = Do I need WooCommerce? =
 
